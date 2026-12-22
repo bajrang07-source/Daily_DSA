@@ -7,22 +7,24 @@ class Solution {
 
 //--------------- APPROACH 1 ------------------------------
 
-        // Character ch = s.charAt(0);
-        // int pos = -1;
-        // for(int i = 0; i < s2; i++) {
-        //     if(goal.charAt(i) == ch) {
-        //         pos = i;
-        //         break;
-        //     }
-        // }
-        // if(pos == -1) return false;
-        // for(int i = 0; i < s1; i++) {
-        //     if(s.charAt(i) != goal.charAt(pos%s2)) {
-        //         return false;
-        //     }
-        //     pos++;
-        // }
-        // return true;
+        Character ch = s.charAt(0);
+        int pos = -1;
+        for(int i = 0; i < s2; i++) {
+            boolean flag = true;
+            if(goal.charAt(i) == ch) {
+                pos = i;
+                
+                for(int j = 0; j < s1; j++) {
+                    if(s.charAt(j) != goal.charAt(pos%s2)) {
+                        flag = false;
+                        break;
+                    }
+                    pos++;
+                }
+                if(flag) return true;
+            }
+        }
+        return false;
 
 //--------------- APPROACH 2 ------------------------------
 
@@ -49,7 +51,7 @@ class Solution {
 
 //--------------------      APPROACH 3      --------------------
 
-        String str = s + s;
-        return str.contains(goal);
+        // String str = s + s;
+        // return str.contains(goal);
     }
 }
