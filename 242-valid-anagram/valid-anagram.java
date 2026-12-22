@@ -23,20 +23,37 @@ class Solution {
 
 //------------     APPROACH 2      ---------------------
 
-        HashMap<Character, Integer> map = new HashMap<>();
+        // HashMap<Character, Integer> map = new HashMap<>();
+        // for(int i = 0; i < s1; i++) {
+        //     map.put(s.charAt(i), map.getOrDefault(s.charAt(i), 0) + 1);
+        // }
+
+        // for(int j = 0; j < s2; j++) {
+        //     if(map.containsKey(t.charAt(j))) {
+        //         int val = map.get(t.charAt(j));
+        //         if(val <= 0) return false;
+        //         else {
+        //             map.put(t.charAt(j), val - 1);
+        //         }
+        //     }
+        //     else return false;
+        // }
+        // return true;
+
+//------------     APPROACH 3      ---------------------
+
+        int[] freq = new int[26];
         for(int i = 0; i < s1; i++) {
-            map.put(s.charAt(i), map.getOrDefault(s.charAt(i), 0) + 1);
+            int idx = s.charAt(i) - 'a';
+            freq[idx] += 1;
         }
 
         for(int j = 0; j < s2; j++) {
-            if(map.containsKey(t.charAt(j))) {
-                int val = map.get(t.charAt(j));
-                if(val <= 0) return false;
-                else {
-                    map.replace(t.charAt(j), map.getOrDefault(t.charAt(j), 0) - 1);
-                }
+            int idx = t.charAt(j) - 'a';
+            if(freq[idx] <= 0) return false;
+            else {
+                freq[idx] -= 1;
             }
-            else return false;
         }
         return true;
     }
